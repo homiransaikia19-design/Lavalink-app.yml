@@ -1,0 +1,128 @@
+lavalink:
+    plugins:
+        - dependency: dev.lavalink.youtube:youtube-plugin:b33460b38ad13b5cd07da75e46444397cf0ea2df
+          snapshot: true
+        - dependency: com.github.topi314.lavasrc:lavasrc-plugin:4.8.3
+        - dependency: com.github.topi314.lavasearch:lavasearch-plugin:1.0.0
+        - dependency: com.github.topi314.sponsorblock:sponsorblock-plugin:3.0.1
+        - dependency: com.github.topi314.lavalyrics:lavalyrics-plugin:1.1.0
+        - dependency: com.github.Devoxin:LavaDSPX-Plugin:0.0.5
+          repository: https://jitpack.io
+    pluginsDir: ./plugins
+    server:
+        bufferDurationMs: 400
+        filters:
+            channelMix: true
+            distortion: true
+            equalizer: true
+            karaoke: true
+            lowPass: true
+            rotation: true
+            timescale: true
+            tremolo: true
+            vibrato: true
+            volume: true
+        frameBufferDurationMs: 5000
+        gc-warnings: true
+        opusEncodingQuality: 10
+        password: nova
+        playerUpdateInterval: 5
+        resamplingQuality: HIGH
+        soundcloudFilterOutPreviewTracks: true
+        soundcloudSearchEnabled: true
+        sources:
+            bandcamp: true
+            http: true
+            local: false
+            soundcloud: true
+            twitch: true
+            vimeo: true
+            youtube: false
+        trackStuckThresholdMs: 10000
+        useSeekGhosting: true
+        youtubePlaylistLoadLimit: 6
+        youtubeSearchEnabled: true
+logging:
+    file:
+        path: ./logs
+    level:
+        lavalink: INFO
+        root: INFO
+    logback:
+        rollingpolicy:
+            max-file-size: 10MB
+            max-history: 7
+            total-size-cap: 100MB
+    request:
+        beforeRequest: false
+        enabled: ${LAVALINK_REQUEST_LOGGING:false}
+        includeClientInfo: true
+        includeHeaders: false
+        includePayload: false
+        includeQueryString: false
+        maxPayloadLength: 10000
+metrics:
+    prometheus:
+        enabled: false
+        endpoint: /metrics
+plugins:
+    lavasrc:
+        applemusic:
+            albumLoadLimit: 6
+            countryCode: ${MUSIC_COUNTRY:IN}
+            mediaAPIToken: ${APPLE_MUSIC_API_TOKEN:}
+            playlistLoadLimit: 6
+        lyrics-sources:
+            deezer: false
+            lrcLib: true
+            spotify: false
+            vkmusic: false
+            yandexmusic: false
+            youtube: false
+        providers:
+            - scsearch:%QUERY%
+            - ytsearch:"%ISRC%"
+            - ytsearch:%QUERY%
+        sources:
+            applemusic: ${APPLE_MUSIC_ENABLED:false}
+            deezer: false
+            flowerytts: false
+            jiosaavn: false
+            qobuz: false
+            spotify: true
+            tidal: false
+            vkmusic: false
+            yandexmusic: false
+            youtube: true
+            ytdlp: false
+        spotify:
+            albumLoadLimit: 6
+            clientId: 6844fdebfccc4dfd8683acdfc3e13cd0
+            clientSecret: 8350dafabc4c40db9cc8ea0258b9a863
+            countryCode: ${MUSIC_COUNTRY:IN}
+            playlistLoadLimit: 6
+        youtube:
+            countryCode: ${MUSIC_COUNTRY:IN}
+            language: en
+    youtube:
+        allowDirectPlaylistIds: true
+        allowDirectVideoIds: true
+        allowSearch: true
+        clients:
+            - MUSIC
+            - MWEB
+            - ANDROID_VR
+            - WEB
+            - WEBEMBEDDED
+            - TV
+        enabled: true
+        oauth:
+            enabled: true
+            refreshToken: 1//01DcvhUQRhcLpCgYIARAAGAESSQF-L9Ir28GnnayK4q4vfU4T3J1147Rp95VtEhzx5_0zqwfymcUhK0PM6RFjjAUs19RP2FSY-hfBo1EBEEa7cHtfkQihyrflp8g
+        remoteCipher:
+            url: https://cipher.kikkia.dev/
+server:
+    address: 0.0.0.0
+    http2:
+        enabled: false
+    port: 25250
